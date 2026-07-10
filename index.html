@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="ticket">
+    <div class="ticket-left">
+      <p class="ticket-label">TODAY</p>
+      <h1 id="todayDate" class="ticket-date">—</h1>
+    </div>
+    <div class="ticket-right">
+      <p class="ticket-label">TIME</p>
+      <p id="clock" class="ticket-time">—:—</p>
+    </div>
+  </header>
+
+  <main class="board">
+
+    <!-- TASKS -->
+    <section class="card card--sage" id="tasksCard">
+      <div class="tab">Tasks</div>
+      <form id="taskForm" class="card-form">
+        <input type="text" id="taskInput" placeholder="Add a task…" autocomplete="off">
+        <select id="taskPriority" aria-label="Priority">
+          <option value="normal">Normal</option>
+          <option value="priority">Priority</option>
+        </select>
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+      <ul id="taskList" class="item-list"></ul>
+      <p class="empty-state" id="taskEmpty">Nothing on the list. Add your first task above.</p>
+    </section>
+
+    <!-- NOTES -->
+    <section class="card card--gold" id="notesCard">
+      <div class="tab">Notes</div>
+      <form id="noteForm" class="card-form">
+        <input type="text" id="noteInput" placeholder="Jot something down…" autocomplete="off">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+      <ul id="noteList" class="item-list"></ul>
+      <p class="empty-state" id="noteEmpty">No notes yet. Quick thoughts go here.</p>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section class="card card--rust" id="scheduleCard">
+      <div class="tab">Schedule</div>
+      <form id="scheduleForm" class="card-form card-form--schedule">
+        <input type="time" id="scheduleTime" required>
+        <input type="text" id="scheduleInput" placeholder="What's happening…" autocomplete="off">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+      <ul id="scheduleList" class="item-list"></ul>
+      <p class="empty-state" id="scheduleEmpty">Your day is open. Add the first thing on it.</p>
+    </section>
+
+    <!-- LINKS -->
+    <section class="card card--ink" id="linksCard">
+      <div class="tab">Links</div>
+      <form id="linkForm" class="card-form card-form--links">
+        <input type="text" id="linkLabel" placeholder="Label" autocomplete="off">
+        <input type="url" id="linkUrl" placeholder="https://…" autocomplete="off">
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+      <ul id="linkList" class="item-list"></ul>
+      <p class="empty-state" id="linkEmpty">No links saved yet.</p>
+    </section>
+
+  </main>
+
+  <footer class="board-footer">
+    <button id="clearAllBtn" class="clear-btn">Clear all data</button>
+    <p class="footer-note">Saved automatically in this browser.</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
